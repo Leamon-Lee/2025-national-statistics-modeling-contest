@@ -18,3 +18,11 @@
 
 # 相关数据集
 
+
+
+
+|  数据集   | 来源  |
+|  ----  | ----  |
+| [Gestational Diabetic Dat Set](datasets\GestationalDiabeticDatSet.xlsx) | [Gestational Diabetes Mellitus (GDM Data Set)](https://www.kaggle.com/datasets/sumathisanthosh/gestational-diabetes-mellitus-gdm-data-set) |
+| [GestationalDiabetes](datasets\GestationalDiabetes.csv) | [Gestational Diabetes](https://www.kaggle.com/datasets/rasooljader/gestational-diabetes) |
+||https://frontiersin.figshare.com/articles/dataset/Table_1_The_prevalence_of_gestational_diabetes_mellitus_before_and_after_the_implementation_of_the_universal_two-child_policy_in_China_docx/20507082?file=36709341|

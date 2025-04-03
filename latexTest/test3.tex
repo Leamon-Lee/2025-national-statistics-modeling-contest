@@ -1,0 +1,233 @@
+\documentclass[a4paper]{article}
+\usepackage{ctex}
+\usepackage{geometry}
+\usepackage[absolute,overlay]{textpos} % 添加textpos宏包
+\usepackage{tocloft}
+\usepackage{titlesec}
+\usepackage{zhnumber} % 中文编号支持
+
+% ========== 下划线配置 ==========
+\usepackage{ulem} % 添加宏包
+\renewcommand{\ULthickness}{1.44pt} % 设置全局下划线粗细
+\renewcommand{\ULdepth}{8pt} % 设置下划线与文字间距
+
+% ========== 默认页边距（非封面页） ==========
+\geometry{
+	top=2.54cm, 
+	bottom=2.54cm, 
+	left=3.17cm, 
+	right=3.17cm
+}
+
+% ========== 字体配置 ==========
+\usepackage{xeCJK}
+\xeCJKsetup{AutoFakeBold=0.8} % 启用智能伪粗体
+
+% 方正小标宋配置
+\setCJKfamilyfont{fzxbs}[
+Path = ./fonts/,
+Extension = .ttf,
+]{FZXiaoBiaoSong}
+\newfontfamily\fzxbsroman[
+Path = ./fonts/,
+Extension = .ttf,
+UprightFont = *,
+]{FZXiaoBiaoSong}
+\newcommand{\fzxbs}{\CJKfamily{fzxbs}\fzxbsroman}
+
+% 仿宋_GB2312配置
+\setCJKfamilyfont{fs}[
+Path = ./fonts/,
+Extension = .ttf,
+]{FangSongGB2312}
+\newfontfamily\fsroman[
+Path = ./fonts/,
+Extension = .ttf,
+UprightFont = *,
+]{FangSongGB2312}
+\newcommand{\fs}{\CJKfamily{fs}\fsroman}
+
+% 黑体配置
+\setCJKfamilyfont{hei}[
+Path = ./fonts/,
+Extension = .ttf,
+]{HeiTi}
+\newfontfamily\heiroman[
+Path = ./fonts/,
+Extension = .ttf,
+UprightFont = *,
+]{HeiTi}
+\newcommand{\hei}{\CJKfamily{hei}\heiroman}
+
+% 宋体强化配置（关键修改）
+% 修正后配置
+\setCJKfamilyfont{song}[
+Path = ./fonts/,
+Extension = .ttf,
+BoldFont = SimHei,
+AutoFakeBold = 12
+]{SimSun}
+\ProvideDocumentCommand{\songti}{}{\CJKfamily{song}} % 安全定义
+
+
+
+% 在导言区添加以下配置
+\usepackage{tocloft}
+\usepackage{setspace}
+
+% ========== 标题格式重定义 ==========
+\titleformat{\section}
+{\hei\zihao{-3}\bfseries}{\chinese{section}、}{0em}{}
+\titleformat{\subsection}
+{\kaishu\zihao{4}\bfseries}{（\chinese{subsection}）}{0em}{}
+\titleformat{\subsubsection}
+{\songti\zihao{-4}\bfseries}{\arabic{subsubsection}.}{0.5em}{}
+
+% ========== 目录样式配置 ==========
+% 目录标题格式
+\renewcommand{\contentsname}{\begin{center}\zihao{4}\hei 目录\end{center}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{12pt}}
+
+% 全局目录设置
+\setcounter{tocdepth}{3} % 显示三级标题
+\renewcommand{\cftdotsep}{1} % 点线密度
+
+% 一级目录样式（章）
+\renewcommand{\cftsecfont}{\zihao{-4}\songti}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecaftersnum}{} % 去除编号后自动空格
+\cftsetindents{section}{0em}{2.5em} % 编号宽度2.5字符
+
+% 二级目录样式（节）
+\renewcommand{\cftsubsecfont}{\zihao{-4}\songti}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\cftsetindents{subsection}{2.5em}{3.5em} % 缩进2.5字符
+
+% 三级目录样式（条）
+\renewcommand{\cftsubsubsecfont}{\zihao{-4}\songti}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\cftsetindents{subsubsection}{6em}{4em} % 缩进6字符
+
+% 设置固定行距（24磅）
+\setlength{\cftparskip}{8.5pt} % 24pt - 15.5pt（小四字高）
+
+
+
+
+
+% ========== 封面定义 ==========
+\newcommand{\setcharspacing}{\xeCJKsetup{CJKglue={\hspace{0.1pt}}}}
+
+\newcommand{\makecover}{
+	\newgeometry{
+		top=2.72cm, 
+		bottom=1.38cm, 
+		left=1.06cm, 
+		right=1.06cm
+	}
+	\thispagestyle{empty}
+	
+	% 修正后的作品编号定位
+	\begin{textblock*}{15cm}(2.11cm,2.72cm) % (左边距,上边距)
+		\zihao{3}\hei 作品编号：TJJM20250309034347
+	\end{textblock*}
+	
+	\begin{center}
+		% 主标题
+		\vspace*{160pt}
+		\parbox{\textwidth}{
+			\centering
+			\zihao{2}\fzxbs\setcharspacing
+			2025年（第十一届）全国大学生统计建模大赛
+		}
+		
+		% 副标题
+		\vspace{22.5pt}
+		{\zihao{1}\fzxbs 参\hspace{0.5em}赛\hspace{0.5em}作\hspace{0.5em}品}
+		
+		% 信息表格
+		\vspace{110pt}
+		{
+			\zihao{-2}\fs
+			\renewcommand{\arraystretch}{1.8}
+			\setlength{\tabcolsep}{16pt}
+			\begin{tabular}{l@{\hspace{25pt}}l}
+				参赛学校： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 金陵科技学院 \hfill}}} \\
+				论文题目： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 妊娠糖尿病的危险因素分析与预测 \hfill}}} \\ % 下移3pt
+				参赛队员： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 李京儒\hspace{1em}郭奇展\hspace{1em}孟许阳 \hfill}}} \\ % 下移2pt
+				指导老师： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{}}} \\ % 下移3pt
+			\end{tabular}
+		}
+	\end{center}
+	\clearpage
+	\restoregeometry
+}
+
+\begin{document}
+	\makecover
+	
+	\newpage
+	% ========== 摘要部分 ==========
+	
+	\begin{center}
+		\zihao{3}\fzxbs
+		妊娠糖尿病的危险因素分析与预测
+	\end{center}
+	
+	\vspace{24pt}
+	\addcontentsline{toc}{section}{摘要}
+	\begin{center}
+		\zihao{4}\hei
+		摘要
+	\end{center}
+	
+	\zihao{-4}\songti
+	妊娠糖尿病（GDM）是一种常见的妊娠期代谢紊乱疾病，其发生受多种因素影响。本文通过统计建模方法，分析了不同因素对妊娠糖尿病发生的影响，并建立了预测模型，以期为临床诊断和预防提供参考。
+	
+	\textbf{\zihao{-4}\hei 关键词：}\zihao{-4}\songti 妊娠糖尿病；危险因素；统计建模；预测模型
+	\newpage
+	
+	% ========== 目录部分 ==========
+	\tableofcontents
+	\newpage
+	
+	% ========== 摘要部分 ==========
+	\begin{center}
+		\zihao{4}\hei
+		表格与插图清单
+	\end{center}
+	\addcontentsline{toc}{section}{表格与插图清单}
+	\newpage
+	
+	% ========== 正文部分 ==========
+	\begin{center}
+		\zihao{3}\fzxbs
+		妊娠糖尿病的危险因素分析与预测
+	\end{center}
+	
+	\section{持续多维相对贫困脱/返贫指数的测算思路}
+	\subsection{单维相对贫困的识别}
+	\subsubsection{单维相对贫困脱贫成效/返贫现象的识别}
+	
+	% ========== 参考文献 ==========
+	\newpage
+	\begin{flushleft} % 开始左对齐环境
+		\zihao{4}\hei 参考文献
+		\addcontentsline{toc}{section}{参考文献}
+	\end{flushleft}
+	
+	% ========== 附录 ==========
+	\newpage
+	\begin{flushleft} % 开始左对齐环境
+		\zihao{4}\hei 附录
+		\addcontentsline{toc}{section}{附录}
+	\end{flushleft}
+	
+	% ========== 致谢 ==========
+	\begin{center}
+		\zihao{4}\hei 致谢
+		\addcontentsline{toc}{section}{致谢}
+	\end{center}
+	
+	
+\end{document}

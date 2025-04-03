@@ -1,0 +1,112 @@
+\documentclass[a4paper]{article}
+\usepackage{ctex}
+\usepackage{geometry}
+\usepackage[absolute,overlay]{textpos} % 添加textpos宏包
+
+% ========== 下划线配置 ==========
+\usepackage{ulem} % 添加宏包
+\renewcommand{\ULthickness}{1.44pt} % 设置全局下划线粗细
+\renewcommand{\ULdepth}{8pt} % 设置下划线与文字间距
+
+% ========== 默认页边距（非封面页） ==========
+\geometry{
+	top=2.54cm, 
+	bottom=2.54cm, 
+	left=3.17cm, 
+	right=3.17cm
+}
+
+% ========== 字体配置 ==========
+\usepackage{xeCJK}
+
+% 方正小标宋配置
+\setCJKfamilyfont{fzxbs}[
+Path = ./fonts/,
+Extension = .ttf,
+]{FZXiaoBiaoSong}
+\newfontfamily\fzxbsroman[
+Path = ./fonts/,
+Extension = .ttf,
+UprightFont = *,
+]{FZXiaoBiaoSong}
+\newcommand{\fzxbs}{\CJKfamily{fzxbs}\fzxbsroman}
+
+% 仿宋_GB2312配置
+\setCJKfamilyfont{fs}[
+Path = ./fonts/,
+Extension = .ttf,
+]{FangSongGB2312}
+\newfontfamily\fsroman[
+Path = ./fonts/,
+Extension = .ttf,
+UprightFont = *,
+]{FangSongGB2312}
+\newcommand{\fs}{\CJKfamily{fs}\fsroman}
+
+% 黑体配置
+\setCJKfamilyfont{hei}[
+Path = ./fonts/,
+Extension = .ttf,
+]{HeiTi}
+\newfontfamily\heiroman[
+Path = ./fonts/,
+Extension = .ttf,
+UprightFont = *,
+]{HeiTi}
+\newcommand{\hei}{\CJKfamily{hei}\heiroman}
+
+% ========== 封面定义 ==========
+\newcommand{\setcharspacing}{\xeCJKsetup{CJKglue={\hspace{0.1pt}}}}
+
+\newcommand{\makecover}{
+	\newgeometry{
+		top=2.72cm, 
+		bottom=1.38cm, 
+		left=1.06cm, 
+		right=1.06cm
+	}
+	\thispagestyle{empty}
+	
+	% 修正后的作品编号定位
+	\begin{textblock*}{15cm}(2.11cm,2.72cm) % (左边距,上边距)
+		\zihao{3}\hei 作品编号：TJJM20250309034347
+	\end{textblock*}
+	
+	\begin{center}
+		% 主标题
+		\vspace*{160pt}
+		\parbox{\textwidth}{
+			\centering
+			\zihao{2}\fzxbs\setcharspacing
+			2025年（第十一届）全国大学生统计建模大赛
+		}
+		
+		% 副标题
+		\vspace{22.5pt}
+		{\zihao{1}\fzxbs 参\hspace{0.5em}赛\hspace{0.5em}作\hspace{0.5em}品}
+		
+		% 信息表格
+		\vspace{110pt}
+		{
+			\zihao{-2}\fs
+			\renewcommand{\arraystretch}{1.8}
+			\setlength{\tabcolsep}{16pt}
+			\begin{tabular}{l@{\hspace{25pt}}l}
+				参赛学校： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 金陵科技学院 \hfill}}} \\
+				论文题目： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 妊娠糖尿病的危险因素分析与预测 \hfill}}} \\ % 下移3pt
+				参赛队员： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 李京儒\hspace{1em}郭奇展\hspace{1em}孟许阳 \hfill}}} \\ % 下移2pt
+				指导老师： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{}}} \\ % 下移3pt
+			\end{tabular}
+		}
+	\end{center}
+	\clearpage
+	\restoregeometry
+}
+
+\begin{document}
+	\makecover
+	这是测试文档的内容。上下边距为2.54cm，左右边距为3.17cm。
+	
+	\newpage
+	第二页继续使用默认页边距。
+\end{document}

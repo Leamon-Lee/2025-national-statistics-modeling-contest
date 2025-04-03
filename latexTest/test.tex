@@ -1,0 +1,126 @@
+\documentclass[a4paper]{article}
+\usepackage{xeCJK}
+\usepackage[top=2.54cm, bottom=2.54cm, left=3.17cm, right=3.17cm]{geometry}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+% 加载本地字体文件
+\setCJKmainfont{仿宋_GB2312.ttf}  % 设置正文默认字体
+\setCJKsansfont{heiti.ttf}       % 设置无衬线字体（用于标题）
+\setCJKmonofont{FangSong}        % 设置等宽字体
+
+% 特殊字体定义
+\setCJKfamilyfont{fzxbsong}{FZxiaobiaoSongSim.ttf}  % 方正小标宋
+\newcommand{\fzxbsong}{\CJKfamily{fzxbsong}}
+
+% 标题格式设置
+\titleformat{\section}{\centering\sffamily\bfseries\fontsize{15pt}{15pt}\selectfont}{\thesection}{1em}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{14pt}{14pt}\selectfont}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\CJKfamily{fzxbsong}\fontsize{12pt}{12pt}\selectfont}{\thesubsubsection}{1em}{}
+
+% 行距设置
+\linespread{1.5}
+\setlength{\parindent}{2em}
+
+% 封面页模板
+\newcommand{\makecover}{
+    \thispagestyle{empty}
+    \begin{center}
+        {\fontsize{22pt}{0}\fzxbsong 2025年（第十一届）全国大学生统计建模大赛}
+        \vspace{2cm}
+        
+        {\fontsize{26pt}{0}\fzxbsong 参赛作品}
+        \vspace{3cm}
+        
+        {\fontsize{14pt}{0}\CJKfamily{仿宋_GB2312}
+        \begin{tabular}{ll}
+            参赛学校： & \underline{\hspace{6cm}} \\
+            论文题目： & \underline{\hspace{6cm}} \\
+            参赛队员： & \underline{\hspace{6cm}} \\
+            指导老师： & \underline{\hspace{6cm}} \\
+        \end{tabular}
+    \end{center}
+    \clearpage
+}
+
+\begin{document}
+
+% 生成封面页
+\makecover
+
+% 摘要与关键词
+\section*{摘要}
+\addcontentsline{toc}{section}{摘要}
+此处填写摘要内容，包含研究目的、方法、结果、结论等要素。摘要字数控制在300-500字之间，要求语言简练、逻辑清晰。
+
+\textbf{关键词：} 关键词1；关键词2；关键词3
+
+% 目录
+\tableofcontents
+
+% 表格与插图清单
+\section*{表格与插图清单}
+\addcontentsline{toc}{section}{表格与插图清单}
+\begin{tabular}{ll}
+    表1 & 表格名称 \\
+    图1 & 插图名称 \\
+\end{tabular}
+
+% 正文部分
+\section{引言}
+\subsection{研究背景}
+此处填写研究背景内容......
+
+\section{数据与方法}
+\subsection{数据来源}
+此处描述数据来源及预处理方法......
+
+% 公式示例
+\begin{equation}
+    \ln \left\{ \frac{P_i}{1 - P_i} \right\} = \beta_0 + \sum \beta_j X_j
+\end{equation}
+
+% 表格示例
+\begin{table}[htbp]
+    \centering
+    \caption{变量描述性统计}
+    \begin{tabular}{lccc}
+        \toprule
+        变量 & 均值 & 标准差 & 样本量 \\
+        \midrule
+        X1 & 0.52 & 0.12 & 18527 \\
+        X2 & 32.1 & 5.6 & 18527 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% 插图示例
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ROC_curve.png}
+    \caption{模型ROC曲线}
+\end{figure}
+
+% 参考文献
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}
+    \item 作者. 题目[J]. 期刊名, 年份, 卷(期): 页码.
+    \item Author. Title[J]. Journal, Year, Volume(Issue): Page.
+\end{enumerate}
+
+% 附录
+\section*{附录}
+\addcontentsline{toc}{section}{附录}
+此处添加附录内容，如数据预处理代码、补充图表等。
+
+% 致谢
+\section*{致谢}
+\addcontentsline{toc}{section}{致谢}
+感谢指导老师及团队成员对本研究的支持与贡献。
+
+\end{document}

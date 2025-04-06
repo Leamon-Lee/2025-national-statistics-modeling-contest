@@ -1,0 +1,76 @@
+
+数据清洗报告：
+
+1. 初始数据概况：
+                                  count         mean          std   min    25%     50%     75%     max  missing_values data_types
+Case Number                      3525.0  1763.000000  1017.724177   1.0  882.0  1763.0  2644.0  3525.0               0      int64
+Age                              3525.0    32.581277     6.169107  20.0   28.0    32.0    37.0    45.0               0      int64
+No of Pregnancy                  3525.0     2.076312     0.838637   1.0    1.0     2.0     3.0     4.0               0      int64
+Gestation in previous Pregnancy  3525.0     0.960851     0.722313   0.0    0.0     1.0     1.0     2.0               0      int64
+BMI                              2444.0    27.854092     5.714737  13.3   24.4    27.5    31.0    45.0            1081    float64
+HDL                              2524.0    46.471870    10.800813  15.0   42.0    49.0    55.0    70.0            1001    float64
+Family History                   3525.0     0.498156     0.500068   0.0    0.0     0.0     1.0     1.0               0      int64
+unexplained prenetal loss        3525.0     0.364823     0.481449   0.0    0.0     0.0     1.0     1.0               0      int64
+Large Child or Birth Default     3525.0     0.357730     0.479400   0.0    0.0     0.0     1.0     1.0               0      int64
+PCOS                             3525.0     0.264681     0.441226   0.0    0.0     0.0     1.0     1.0               0      int64
+Sys BP                           1820.0   135.762088    22.742844  90.0  122.0   132.0   153.0   185.0            1705    float64
+Dia BP                           3525.0    81.538156    11.379758  60.0   74.0    81.0    86.0   124.0               0      int64
+OGTT                             3012.0   170.707503    48.160549  80.0  142.0   156.0   195.0   403.0             513    float64
+Hemoglobin                       3525.0    13.959801     1.863969   8.8   12.7    14.0    15.0    18.0               0    float64
+Sedentary Lifestyle              3525.0     0.449645     0.497529   0.0    0.0     0.0     1.0     1.0               0      int64
+Prediabetes                      3525.0     0.293050     0.455226   0.0    0.0     0.0     1.0     1.0               0      int64
+Class Label(GDM /Non GDM)        3525.0     0.389220     0.487643   0.0    0.0     0.0     1.0     1.0               0      int64
+
+2. 缺失值处理：
+缺失值处理前：
+Case Number                           0
+Age                                   0
+No of Pregnancy                       0
+Gestation in previous Pregnancy       0
+BMI                                1081
+HDL                                1001
+Family History                        0
+unexplained prenetal loss             0
+Large Child or Birth Default          0
+PCOS                                  0
+Sys BP                             1705
+Dia BP                                0
+OGTT                                513
+Hemoglobin                            0
+Sedentary Lifestyle                   0
+Prediabetes                           0
+Class Label(GDM /Non GDM)             0
+
+缺失值处理后：
+Case Number                           0
+Age                                   0
+No of Pregnancy                       0
+Gestation in previous Pregnancy       0
+BMI                                   0
+HDL                                1001
+Family History                        0
+unexplained prenetal loss             0
+Large Child or Birth Default          0
+PCOS                                  0
+Sys BP                             1705
+Dia BP                                0
+OGTT                                513
+Hemoglobin                            0
+Sedentary Lifestyle                   0
+Prediabetes                           0
+Class Label(GDM /Non GDM)             0
+
+3. 异常值处理：
+我们已将 BMI 列的值限制在 10 到 60 之间。
+
+4. 去除重复数据：
+去除重复行前：0
+去除重复行后：0
+
+5. 数据类型转换：
+- 'Age' 列数据类型由 int64 转换为 'int'
+- 'BMI' 列数据类型由 float64 转换为 'float'
+
+6. 列名修改：
+修改前：['Case Number', 'Age', 'No of Pregnancy', 'Gestation in previous Pregnancy', 'BMI', 'HDL', 'Family History', 'unexplained prenetal loss', 'Large Child or Birth Default', 'PCOS', 'Sys BP', 'Dia BP', 'OGTT', 'Hemoglobin', 'Sedentary Lifestyle', 'Prediabetes', 'Class Label(GDM /Non GDM)']
+修改后：['Case Number', 'Age', 'Number_of_Pregnancies', 'Previous_Gestation', 'BMI', 'HDL', 'Family History', 'unexplained prenetal loss', 'Large Child or Birth Default', 'PCOS', 'Sys BP', 'Dia BP', 'OGTT', 'Hemoglobin', 'Sedentary_Lifestyle', 'Prediabetes', 'Class_Label']

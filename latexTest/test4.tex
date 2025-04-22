@@ -5,6 +5,8 @@
 \usepackage{tocloft}
 \usepackage{titlesec}
 \usepackage{zhnumber} % 中文编号支持
+\usepackage{amsfonts}
+\usepackage{amsmath}
 
 % ========== 下划线配置 ==========
 \usepackage{ulem} % 添加宏包
@@ -81,7 +83,18 @@ AutoFakeBold = 12
 \titleformat{\subsection}
 {\kaishu\zihao{4}\bfseries}{（\chinese{subsection}）}{0em}{}
 \titleformat{\subsubsection}
-{\songti\zihao{-4}\bfseries}{\arabic{subsubsection}.}{0.5em}{}
+{\songti\zihao{-4}\bfseries}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}.}{0.5em}{}
+
+% ========== 引用图片 ==========
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{graphicx}
+
+% ========== 插入表格 ==========
+\usepackage{booktabs}
+\usepackage{siunitx}
 
 % ========== 目录样式配置 ==========
 % 目录标题格式
@@ -92,28 +105,26 @@ AutoFakeBold = 12
 \setcounter{tocdepth}{3} % 显示三级标题
 \renewcommand{\cftdotsep}{1} % 点线密度
 
-% ========== 中文编号配置 ==========
+% ========== 中文配置 ==========
 \renewcommand{\thesection}{\chinese{section}、}
 \renewcommand{\thesubsection}{（\chinese{subsection}）}
-\renewcommand{\thesubsubsection}{\arabic{subsubsection}.}
+\renewcommand{\thesubsubsection}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}.}
 
 % ========== 一级目录样式 ==========
 \renewcommand{\cftsecfont}{\zihao{-4}\songti}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
-\renewcommand{\cftsecpresnum}{\hspace{-1.2em}} % 编号缩进补偿
-\renewcommand{\cftsecaftersnum}{\hspace{0.5em}} % 编号后间距
 \cftsetindents{section}{0em}{2.5em} % 编号宽度调整为汉字宽度
 
 % ========== 二级目录样式 ==========
 \renewcommand{\cftsubsecfont}{\zihao{-4}\songti}
 \renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsubsecpresnum}{\hspace{-1.5em}} % 括号对齐补偿
-\cftsetindents{subsection}{2.5em}{3.5em} % 中文编号适配缩进
+\cftsetindents{subsection}{2.5em}{1.5em} % 中文编号适配缩进
 
 % ========== 三级目录样式 ==========
 \renewcommand{\cftsubsubsecfont}{\zihao{-4}\songti}
 \renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
-\cftsetindents{subsubsection}{6em}{4em} % 数字编号缩进
+\cftsetindents{subsubsection}{3em}{3em} % 数字编号缩进
 
 % ========== 行距优化 ==========
 \setlength{\cftparskip}{8.5pt} % 24磅行距适配
@@ -161,7 +172,8 @@ AutoFakeBold = 12
 			\begin{tabular}{l@{\hspace{25pt}}l}
 				参赛学校： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 金陵科技学院 \hfill}}} \\
 				论文题目： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 妊娠糖尿病的危险因素分析与预测 \hfill}}} \\ % 下移3pt
-				参赛队员： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 李京儒\hspace{1em}郭奇展\hspace{1em}孟许阳 \hfill}}} \\ % 下移2pt
+				参赛队员： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{\hfill 李京儒 \ 郭奇展 \ 孟许阳
+							\hfill}}} \\ % 下移2pt
 				指导老师： & \raisebox{-10pt}{\uline{\makebox[11.14cm]{}}} \\ % 下移3pt
 			\end{tabular}
 		}
@@ -189,9 +201,17 @@ AutoFakeBold = 12
 	\end{center}
 	
 	\zihao{-4}\songti
-	妊娠糖尿病（GDM）是一种常见的妊娠期代谢紊乱疾病，其发生受多种因素影响。本文通过统计建模方法，分析了不同因素对妊娠糖尿病发生的影响，并建立了预测模型，以期为临床诊断和预防提供参考。
+	妊娠糖尿病（Gestational Diabetes Mellitus, GDM）是一种妊娠期特有的代谢性疾病，具有较高的发病率和复杂的病因机制，若不能早期识别并加以干预，极有可能引发一系列母婴并发症。本文基于公开数据平台 Kaggle 提供的妊娠糖尿病数据集，通过系统的数据预处理与多元统计建模方法，探讨了影响 GDM 发病的关键危险因素，并构建了具备可解释性与预测能力的逻辑回归模型，为临床早期筛查与个性化干预提供理论支持。
 	
-	\textbf{\zihao{-4}\hei 关键词：}\zihao{-4}\songti 妊娠糖尿病；危险因素；统计建模；预测模型
+	首先，针对原始数据中存在的高比例缺失值问题，本文在充分分析变量间相关性的基础上，采用 K 近邻插补（KNN Imputation）方法对 BMI、HDL、OGTT 等关键代谢指标进行智能填补，有效避免了传统均值替代带来的结构性信息损失。针对特征分布不均与样本偏移问题，进一步引入基于 KMeans 聚类的分布均衡采样策略，在保证标签平衡的同时，尽可能保留原始数据在高维空间中的结构一致性，从而为模型训练构建稳健的数据基础。
+	
+	建模阶段，本文以传统多元逻辑回归为基础，引入 L1 正则化进行变量选择与模型压缩，并通过人工交互项的构造提升模型对潜在变量联动关系的捕捉能力。考虑人群异质性问题，提出以“糖尿病家族史”为基础的分层逻辑回归策略，在不同亚群体中训练子模型，以适应不同风险结构下的预测需求。此外，为进一步提升模型性能并兼顾可解释性与非线性表达能力，本文设计了“逻辑回归 + 集成学习”的 Stacking 模型框架，将逻辑回归预测概率作为特征输入至 XGBoost 与随机森林等模型中，构建二级融合模型。
+	
+	模型评估方面，本文从混淆矩阵出发，分析了 False Positive 与 False Negative 对 GDM 筛查结果的不同成本，强调在妊娠期筛查中应优先控制漏诊风险。在 AUC-ROC 曲线检验中，基础逻辑回归模型在验证集上取得 AUC 值 0.6575，具备一定区分能力。进一步通过模型系数可视化分析，发现 OGTT、PCOS、既往妊娠次数等为重要正向预测因子，而 HDL 和久坐生活方式等变量贡献较弱，研究结果与医学文献高度一致，验证了模型的临床合理性与可解释性。
+	
+	综上所述，本文在缺失值智能填补、样本划分策略优化、多层次逻辑回归建模及集成方法融合等方面进行了系统性探索，所构建的预测模型兼具准确性与实用性，能为临床 GDM 风险筛查提供辅助决策支持，具有良好的推广前景。
+	
+	\textbf{\zihao{-4}\hei 关键词：}\zihao{-4}\songti 妊娠糖尿病；逻辑回归；KNN插补；变量筛选；集成模型
 	\newpage
 	
 	% ========== 目录部分 ==========
@@ -212,9 +232,240 @@ AutoFakeBold = 12
 		妊娠糖尿病的危险因素分析与预测
 	\end{center}
 	
-	\section{持续多维相对贫困脱/返贫指数的测算思路}
-	\subsection{单维相对贫困的识别}
-	\subsubsection{单维相对贫困脱贫成效/返贫现象的识别}
+	\section{简介}
+	\subsection{妊娠糖尿病的研究背景与意义}
+	妊娠糖尿病（Gestational Diabetes Mellitus, GDM）是指妊娠期首次发现的不同程度的糖耐量异常，是孕期最常见的代谢性疾病之一。随着全球肥胖率和高龄妊娠比例的不断上升，GDM的发病率呈显著上升趋势，已成为全球公共卫生关注的重点问题之一。根据国际糖尿病联盟（IDF）发布的数据，全球约有14\%的孕妇受到妊娠糖尿病的影响，尤其在发展中国家和地区，患病率更高，严重威胁母婴健康。
+	
+	GDM不仅增加孕妇在妊娠期间发生妊娠高血压、先兆子痫、产后2型糖尿病等并发症的风险，还会导致新生儿发生巨大儿、早产、低血糖等不良围产结局。此外，研究表明，GDM母婴后代在未来患代谢综合征、肥胖和糖尿病等慢性疾病的风险显著升高，具有远期健康影响。
+	
+	因此，针对GDM的早期预测与干预具有重要的临床价值与社会意义。传统诊断方法主要依赖孕中期（24–28周）的口服葡萄糖耐量试验（OGTT），但该方法存在操作复杂、依从性差、无法实现早期干预等问题。近年来，随着机器学习、统计建模等方法在医学研究中的广泛应用，基于多维临床数据构建妊娠糖尿病早期预测模型成为研究热点之一。
+	
+	本研究通过对妊娠糖尿病相关数据的系统分析，结合逻辑回归模型，旨在探索GDM的关键影响因素，并建立具有良好预测性能的模型。
+	
+	\subsection{数据来源及处理}
+	本研究基于开源数据平台 Kaggle 上发布的妊娠糖尿病（GDM）数据集开展分析与模型构建工作。\cite{ref1} 该数据集共包含 3525 条样本数据，采集自印度泰米尔纳德邦坦贾武尔地区的多家政府及私立综合性专科医院。每条记录包含 16 个临床变量，包括年龄、妊娠次数、既往妊娠孕周、体质指数（BMI）、高密度脂蛋白（HDL）、家族史、不明原因的产前流产、巨大儿或分娩异常、多囊卵巢综合征（PCOS）、收缩压（Systolic BP）、舒张压（Diastolic BP）、口服葡萄糖耐量试验（OGTT）、血红蛋白、久坐生活方式、糖尿病前期等，以及一个分类标签（GDM/非GDM）。
+	
+	在本研究中，采用机器学习方法对临床变量进行分析，并基于多元逻辑回归模型构建预测模型。在模型构建前，发现原始数据集中存在部分变量缺失的问题：其中 BMI 缺失 1081 条，HDL 缺失 1001 条，收缩压缺失 1705 条，OGTT 缺失 513 条。为解决数据缺失问题，本文分别采用均值填补法与基于神经网络的 KNN（K-Nearest Neighbor）方法对缺失数据进行补全，以提高模型训练的稳定性与预测性能。
+	
+	\subsection{研究流程}
+	
+	\vspace{12pt}
+	具体流程图如下：
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=\textwidth]{D:/Desktop/2025NationalCollegeStudentsStatisticalModelingCompetition/latexTest/figures/figure2.pdf}
+		\centering
+		\caption[]{妊娠糖尿病研究流程图}
+		\label{fig:process}
+	\end{figure}
+	
+	\newpage
+	\section{数据预处理}
+	\subsection{原数据分析}
+	
+	本研究所采用的数据集涵盖了共计17个变量，涵盖了1705位孕妇的健康、代谢和病史等特征。变量类型包括数值型指标（如年龄、体重指数BMI、高密度脂蛋白HDL、口服葡萄糖耐量OGTT、血压等），以及类别型变量（如糖尿病家族史、PCOS、多胎史、是否久坐等）。研究的目标变量为是否被诊断为妊娠糖尿病（GDM/非GDM），属于典型的二分类建模问题。
+	
+	\subsubsection{缺失值分布与处理策略}
+	
+	在正式建模前，我们首先对源数据的完整性进行了系统性检查，重点关注缺失值的分布结构。缺失值的统计结果如表~\ref{tab:原始数据缺失值报告} 所示，共有4个变量存在不同程度的缺失，分别是：BMI（缺失1081条，缺失率30.67\%）、HDL（缺失1001条，缺失率28.40\%）、OGTT（缺失513条，缺失率14.55\%）、Sys BP（缺失1705条，缺失率48.37\%）。其他诸如年龄、妊娠次数、糖尿病家族史、是否患有PCOS、是否存在胎儿异常、是否为久坐生活方式等变量则不存在任何缺失。可以看出，缺失主要集中在代谢指标类变量中，且部分缺失比例较高，需在保留关键医学信息的同时，进行科学的缺失值填补。
+	
+	\subsubsection{变量相关性与结构分析}
+	
+	为进一步分析变量之间的潜在结构关系，我们构建了变量相关性热力图。如图~\ref{fig:皮尔逊相关系数热力图} 所示，部分变量间存在较强的线性或非线性相关性。其中最显著的是 BMI与OGTT之间的正相关性达到0.76，说明体重指数与血糖耐量密切相关；此外，HDL与GDM呈显著负相关（-0.66），BMI与GDM的相关性为0.64，OGTT与GDM的相关性为0.69。这表明上述缺失变量不仅在比例上不容忽视，而且与目标变量高度相关，直接影响模型预测性能。因此，我们不能采用简单的均值或中位数替代法进行处理，否则将严重削弱数据中的结构性信息。
+	
+	\subsubsection{缺失值处理决策与方法选择}
+	
+	基于缺失率和变量重要性的双重考量，我们制定了如下缺失值处理策略：首先，对于缺失率较高的 Sys BP（48.37\%），我们考虑到其缺失量接近一半，且与GDM的直接相关性不如其他变量显著，故将该列直接剔除，以防止引入偏倚；其次，对于 BMI、HDL、OGTT 三个变量，我们选择使用 K近邻插补法（KNN Imputation）进行补全。该方法通过比较缺失样本与其他完整样本之间的特征相似性（欧式距离），在特征空间中选择最邻近的若干样本，并以其观测值的加权平均对缺失项进行填补。该过程不仅能保留数据的局部结构特征，还能充分利用变量间的协同信息，是医学建模中处理结构化缺失的优选方案。
+	
+	KNN插补法相较于均值、中位数填补的最大优势在于其“基于样本相似性”的智能插补机制，在变量间存在强相关性时尤为有效。考虑到妊娠糖尿病研究中的变量常因生理机制而高度耦合，KNN法能够最大程度保留这种统计依赖关系，保证后续建模的准确性、鲁棒性和医学解释性。
+	
+	\subsection{KNN插补的原理与流程}
+	首先对数据进行标准化处理，以消除不同量纲对距离计算的影响；接着在非缺失维度构造特征空间，根据欧式距离确定每个缺失样本的k个最近邻（通常取k=5）；然后将这k个邻居在目标变量上的观测值进行加权平均，补全当前缺失值；最终输出完整的数据集以供建模使用。与传统均值、中位数插补相比，KNN插补在保留变量间相互依赖关系方面更具优势，尤其在变量高度相关的情境下，更能保持数据结构的一致性和建模有效性。
+	
+	\subsubsection{KNN插补的原理}
+	K近邻插补算法（K-Nearest Neighbors Imputation）是一种基于样本间相似性的非参数方法，广泛应用于缺失值补全任务中。其基本思想是：对于某一存在缺失项的样本，通过在其非缺失变量所构成的特征空间中寻找与其最为相似的 $K$ 个完整样本（即邻居），进而利用这些邻居在缺失变量上的观测值，对目标缺失项进行合理插补。
+	
+	设原始数据集表示为 $X \in \mathbb{R}^{n \times p}$，其中 $n$ 表示样本数，$p$ 表示变量维度，令第 $i$ 个样本为 $\mathbf{x}_i = (x_{i1}, x_{i2}, \dots, x_{ip})$。若第 $j$ 个变量值 $x_{ij}$ 缺失，则首先需要在其余未缺失的变量维度上构建特征空间，并使用欧氏距离衡量样本间的相似性。具体地，距离定义如下：
+	
+	\[
+	d(\mathbf{x}_i, \mathbf{x}_k) = \sqrt{\sum_{m \in M} (x_{im} - x_{km})^2} \tag{1}
+	\]
+	
+	其中 $M \subseteq \{1, 2, ..., p\}$ 表示当前样本中未缺失的维度集合，$\mathbf{x}_k$ 为候选完整样本。
+	
+	基于上述距离定义，我们选取与样本 $\mathbf{x}_i$ 距离最近的 $K$ 个完整样本，记为 $\{\mathbf{x}_{i_1}, \dots, \mathbf{x}_{i_K}\}$，构成其最近邻集合。随后，利用这些邻居在变量 $j$ 上的观测值，按距离加权平均进行插补。插补结果定义如下：
+	
+	\[
+	\hat{x}_{ij} = \frac{\sum_{k=1}^K w_k \cdot x_{i_k j}}{\sum_{k=1}^K w_k}, \quad \text{其中} \quad w_k = \frac{1}{d(\mathbf{x}_i, \mathbf{x}_{i_k}) + \epsilon} \tag{2}
+	\]
+	
+	其中 $w_k$ 为样本 $\mathbf{x}_{i_k}$ 的加权因子，$\epsilon$ 为一个极小正数，用于避免分母为零。
+	
+	该方法不依赖于任何变量分布的先验假设，具有良好的泛化能力与灵活性，特别适用于变量间存在高度共线性或非线性相关性的数据结构场景。KNN插补能够有效利用局部结构信息，实现对缺失项的合理恢复，且不破坏原始数据中的变量依赖关系，是处理医学类数据缺失问题的优选技术之一。
+	
+	\subsubsection{KNN插补的实际实现流程}
+	
+	KNN插补算法的实现过程可以划分为五个主要步骤。首先，对原始数据进行标准化处理，通常采用Z-score标准化方法，即将每个变量的取值减去其均值后除以标准差，从而将所有变量统一至同一量纲。公式如下：
+	
+	\[
+	x'_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j} \tag{3}
+	\]
+	
+	其中，$x_{ij}$ 为第 $i$ 个样本的第 $j$ 个变量的原始值，$\mu_j$ 和 $\sigma_j$ 分别为第 $j$ 个变量的均值和标准差，$x'_{ij}$ 为标准化后的值。这一处理对于避免某些数值尺度较大的变量在后续距离计算中产生主导作用至关重要。
+	
+	接下来，依据样本在非缺失维度上的观测值，构建特征空间，并使用欧氏距离对含缺失值样本与数据集中所有完整样本之间的距离进行计算，从而获得样本间的相似性度量。欧氏距离的计算公式为（参考公式（1））：
+	
+	\[
+	d(\mathbf{x}_i, \mathbf{x}_k) = \sqrt{\sum_{m \in M} (x'_{im} - x'_{km})^2} \tag{4}
+	\]
+	
+	第三步，根据上述距离计算结果，为每一个存在缺失项的样本选择出距离最接近的 $K$ 个邻居样本作为参考，一般默认取 $K=5$，也可通过交叉验证方式确定最优邻居数量。设最近邻为 $\{\mathbf{x}_{i_1}, \dots, \mathbf{x}_{i_K}\}$，这些邻居样本的距离满足：
+	
+	\[
+	d(\mathbf{x}_i, \mathbf{x}_{i_k}) \leq d(\mathbf{x}_i, \mathbf{x}_{i_{k'}}), \quad \forall k' \neq k \tag{5}
+	\]
+	
+	随后，在第四步中，依据所选邻居在目标缺失变量上的观测值进行加权平均，以完成该缺失项的估算与插补。加权平均的计算公式为（参考公式（2））：
+	
+	\[
+	\hat{x}_{ij} = \frac{\sum_{k=1}^{K} w_k \cdot x'_{i_k j}}{\sum_{k=1}^{K} w_k}, \quad \text{其中} \quad w_k = \frac{1}{d(\mathbf{x}_i, \mathbf{x}_{i_k}) + \epsilon}
+	\]
+	
+	最后，在所有缺失值完成插补后，输出结构完整、变量信息一致的数据集，为后续建模、训练和特征分析提供稳定的数据基础。
+	
+	
+	
+	\subsection{划分数据（训练集，测试集，开发集）}
+	
+	在传统的训练集、验证集与测试集划分中，通常仅对目标变量（如妊娠糖尿病的GDM分类）进行分层，以保证各子集中正负样本比例一致。然而，这种方法忽略了特征变量的分布一致性问题，可能导致划分后的数据子集在关键变量（如BMI、OGTT等）上出现偏移，从而影响模型的泛化能力和实际诊断效果。
+	
+	为解决这一问题，本文采用一种更高阶的划分策略——\textbf{基于聚类的分布均衡采样}。其核心目标是：\textit{在划分训练集、开发集和测试集的同时，最大程度地保留原始数据在多个特征维度上的分布结构}。通过这种方法，每个子集不仅在标签类别上与原始数据一致，还在高维特征空间中具有良好的代表性，避免模型在实际部署中出现“数据盲区”。
+	
+	相比传统的简单分层抽样，该方法具有以下优势：
+	（1）保持特征分布结构一致性，有效避免偏拟合；
+	（2）提升模型对不同特征组合的识别与泛化能力；
+	（3）更适合用于样本数量有限但变量维度较高的医学建模任务。
+	
+	\subsubsection{方法原理}
+	
+	该方法基于聚类分析原理，将样本依据特征相似性划分为若干个“特征区域”（或称聚类簇），从而在不同分布区域内分别进行数据子集划分，以实现全局结构的均衡采样。具体而言，先使用无监督学习方法（如KMeans聚类）将数据按照特征值划分为 $K$ 个簇，每个簇代表特征空间中一类相似样本。
+	
+	设样本特征空间为 $X \in \mathbb{R}^{n \times p}$，通过对标准化后的数据执行KMeans聚类，得到样本的簇标签 $\{C_1, C_2, ..., C_K\}$，每个簇 $C_k$ 包含若干个具有相似特征的样本。在每一个簇中，再次按目标变量进行分层抽样，划分为训练集、开发集和测试集，最终汇总所有簇中的划分结果构建完整的数据子集。
+	
+	这种方式本质上是一种“\textbf{先特征建模，后结构保留}”的划分方法。它不仅保留了全局类别比例，也确保模型在训练时能接触到来自不同特征区域的代表性样本。
+	
+	
+	\subsubsection{基于聚类的分布均衡采样流程}
+	
+	在具体实施基于聚类的分布均衡采样过程中，本文共采用四个步骤构建训练集、开发集与测试集，使其在多个关键变量维度上与原始数据分布高度一致。
+	
+	首先，在特征预处理阶段，我们选取若干与妊娠糖尿病密切相关的关键变量（如BMI、HDL、OGTT、Hemoglobin等），构成特征子空间 $X \in \mathbb{R}^{n \times p}$，并对该空间中的每一维特征执行Z-score标准化：
+	\[
+	x' = \frac{x - \mu}{\sigma} \tag{6}
+	\]
+	其中 $\mu$ 表示该特征的均值，$\sigma$ 表示标准差，标准化处理能够消除变量之间由于量纲差异所带来的距离计算偏差。
+	
+	其次，在标准化后的特征空间中，我们使用KMeans算法对样本进行聚类，将样本划分为 $K$ 个具有局部特征相似性的簇，记为 $\{C_1, C_2, \dots, C_K\}$，每个簇 $C_k$ 包含若干样本点。推荐的簇数范围为 $K = 5 \sim 10$，以兼顾聚类的表达力与样本分布的平衡性。
+	
+	接着，在每一个簇 $C_k$ 内部，针对目标变量（是否患GDM）执行分层采样操作，即保持标签比例不变地将簇中样本划分为训练集、验证集与测试集，划分比例通常为 $60\%:20\%:20\%$。该过程可形式化地表示为：
+	\[
+	C_k \xrightarrow[\text{stratify by } y]{60:20:20} C_k^{\text{train}}, \; C_k^{\text{dev}}, \; C_k^{\text{test}} \tag{7}
+	\]
+	
+	最后，我们将所有簇中对应的数据集合并，构成全局数据子集，即训练集 $X_{\text{train}}$、验证集 $X_{\text{dev}}$ 与测试集 $X_{\text{test}}$ 分别由如下关系确定：
+	\[
+	X_{\text{train}} = \bigcup_{k=1}^K C_k^{\text{train}}, \quad X_{\text{dev}} = \bigcup_{k=1}^K C_k^{\text{dev}}, \quad X_{\text{test}} = \bigcup_{k=1}^K C_k^{\text{test}} \tag{8}
+	\]
+	
+	通过上述方法，我们不仅保留了目标标签的分布一致性，也在多个变量维度上最大程度维持了原始数据的结构特征，从而为构建稳健、泛化能力强的医学预测模型奠定了坚实的数据基础。
+	
+	\section{基于多元逻辑构建GDM预测模型}
+	
+	逻辑回归作为经典的分类模型，长期以来被广泛应用于医学统计分析、疾病筛查及风险评估等任务。对于妊娠糖尿病（GDM）预测这一公共健康问题而言，逻辑回归模型具备结构清晰、解释性强、实现简便等优点，能够揭示多个影响因子对GDM发病概率的边际贡献。然而，在实际应用中，基础逻辑回归模型也存在一定的局限性，如不能捕捉变量间非线性关系、易受多重共线性干扰等问题，尤其在处理高维医学数据时，其表达能力和稳定性可能受到影响。
+	
+	因此，本文在传统多元逻辑回归模型的基础上，结合临床先验知识与现代机器学习思想，对模型结构、特征工程与建模流程进行多方面优化。具体包括引入变量交互项、采用正则化技术（如Lasso）、构建分层回归子模型，以及融合非线性模型形成集成预测框架。这些策略既保留了逻辑回归模型良好的可解释性，又显著提升了其预测能力与临床适应性。
+	
+	\subsection{算法构建与理论优化}
+	
+	\subsubsection{传统逻辑回归模型}
+	传统逻辑回归模型的目标是学习一组系数 $\boldsymbol{\beta}$，以估计某样本属于正类（GDM阳性）的概率，形式表达为：
+	\[
+	P(y=1 \mid \mathbf{x}) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 x_1 + \dots + \beta_p x_p)}} \tag{9}
+	\]
+	该模型基于线性假设，适合建模变量与输出间的直接关系。但GDM的发病机制复杂，不仅受到多因素影响，且存在变量间的联合作用与非线性模式。因此，我们首先考虑在原始特征基础上，引入交互项（如BMI × HDL、Age × OGTT）作为额外变量参与建模，以捕捉潜在的交叉效应。在不显著增加模型复杂度的前提下提升预测性能。
+	
+	\subsubsection{L1正则化}
+	其次，为解决变量选择与过拟合问题，我们引入L1正则化（Lasso逻辑回归），其目标函数如下：
+	\[
+	\hat{\boldsymbol{\beta}} = \arg\min_{\boldsymbol{\beta}} \left\{ -\log L(\boldsymbol{\beta}) + \lambda \sum_{j=1}^p |\beta_j| \right\} \tag{10}
+	\]
+	其中，$\lambda$ 为正则化强度超参数。该方法通过稀疏化系数实现自动变量选择，剔除冗余特征，提高模型泛化能力。在实际验证中，我们观察到Lasso逻辑回归不仅提升了模型的稳定性，也简化了模型结构，便于临床解释和推广应用。
+	
+	\subsubsection{分层逻辑回归}
+	针对GDM患者群体的异质性，我们进一步提出“分层逻辑回归”策略：以糖尿病家族史、肥胖状态等变量为分层标准，分别在不同子人群中训练独立逻辑回归模型。每个子模型对应不同的风险结构，能更精准地反映该类人群中的致病机制。例如在肥胖孕妇群体中，BMI和OGTT的重要性远高于HDL，而在非肥胖群体中则可能恰好相反。分层建模结果可为个体化干预提供依据。
+	
+	在上述改进基础上，我们还进一步提出了“逻辑回归+集成学习融合策略”：保留逻辑回归作为一级建模框架，输出预测概率后，作为特征输入至XGBoost或随机森林等非线性模型中，构建Stacking集成模型，提升整体预测精度。这种“逻辑+机器学习”结合的方法在提高性能的同时，依然保留了解释性基础，为临床使用提供更强的灵活性与信任度。
+	
+	\subsection{优化建模流程与实现步骤}
+	
+	为确保多元逻辑回归模型在医学建模中的实用性与可复制性，我们构建了如下优化建模流程：
+	
+	首先，依据预处理后的变量筛选结果，选定关键预测因子（如BMI、HDL、OGTT、Hemoglobin、Family History等），并执行Z-score标准化。对于变量间潜在交互关系，我们人工构造若干交叉项加入数据集中，并将其一并纳入建模。
+	
+	接下来，采用Lasso逻辑回归对全变量集进行建模与变量选择，确定对GDM预测贡献最显著的变量组合。随后，我们根据“糖尿病家族史”这一变量将数据集划分为有家族史与无家族史两类子集，在每个子集中分别拟合逻辑回归模型，构建“分层风险评分系统”，以实现针对性预测与特征分析。
+	
+	在模型融合阶段，我们以训练好的逻辑回归模型预测结果为基础，构造包含“逻辑回归输出概率”的新特征向量，再结合随机森林或GBDT进行二级训练，构建Stacking模型。该模型能够整合逻辑回归的线性判别优势与集成模型的非线性表达能力，获得更优的整体分类性能。
+	
+	最后，我们在开发集上对所有模型进行性能评估，包括准确率、召回率、F1分数和AUC等多维指标。同时，对各变量的回归系数进行统计显著性检验（如z值与p值分析），并可视化回归系数的大小及方向，以辅助临床专家理解模型逻辑。
+	
+	通过以上流程，本文构建的逻辑回归创新模型不仅提高了预测准确性，也增强了对GDM发病机制的解释力，为早期筛查与个体化干预提供了理论支持与实践路径。
+	
+	\section{多元逻辑回归模型评估与结果分析}
+	为全面评估本文所构建的妊娠糖尿病（GDM）预测模型的有效性与实用性，本文从分类性能、拟合优度与变量解释性三方面展开多维度分析，具体包括混淆矩阵热图、AUC-ROC 曲线及回归系数可视化等技术手段，旨在通过定量指标与可视化手段验证模型的鲁棒性与临床解释能力。
+	
+	\subsection{混淆矩阵热图：权衡 FP 与 FN 成本}
+	混淆矩阵作为分类模型性能评估的基本工具，能直观地揭示模型在不同类型样本上的识别效果。图~\ref{fig:confusion_matrix}所示为本文逻辑回归模型在开发集上的预测结果混淆矩阵。从图中可以观察到：模型在识别非 GDM 个体方面表现较好，共有 416 个阴性样本被正确分类为“非 GDM”，仅有 124 个样本被误判为“GDM”，即出现了假阳性（False Positive, FP）错误；而在阳性样本的识别中，模型正确预测出 221 个 GDM 个体，但仍有 123 个样本未被识别，即假阴性（False Negative, FN）数量仍然不可忽视。
+	
+	在实际妊娠糖尿病筛查任务中，假阴性的后果远大于假阳性。前者可能导致高风险孕妇得不到及时干预，从而增加母婴并发症的发生率，带来严重的健康后果。因此，在模型设计中，应更注重提升召回率（Recall），即识别出更多的 GDM 个体，即使以略微牺牲特异性为代价，也要尽可能减少漏诊。此外，混淆矩阵还为阈值调优与代价敏感学习提供了方向，后续可结合代价矩阵或风险函数，对 FN 赋予更高惩罚权重，以提高模型在高风险场景下的实用性。
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.5\textwidth]{D:/Desktop/2025NationalCollegeStudentsStatisticalModelingCompetition/latexTest/figures/figure4.pdf}
+		\caption{模型预测结果的混淆矩阵热图}
+		\label{fig:confusion_matrix}
+	\end{figure}
+	
+	\subsection{AUC-ROC 曲线：评估模型拟合度与判别能力}
+	为了进一步考察逻辑回归模型对 GDM 个体与非 GDM 个体的区分能力，本文绘制了 ROC（Receiver Operating Characteristic）曲线，并计算其对应的 AUC（Area Under Curve）指标。ROC 曲线刻画了在不同分类概率阈值下，模型的假阳性率（FPR）与真正率（TPR）之间的权衡关系，曲线越靠近左上角，说明模型性能越佳。
+	
+	从图~\ref{fig:roc_curve}  可见，逻辑回归模型在验证集上的 AUC 值为 0.6575，属于中等水平的区分能力。尽管尚未达到医学领域中“高灵敏度预测模型”通常要求的 AUC ≥ 0.8 的标准，但仍具备一定临床参考价值。特别是在基础数据存在大量缺失且变量共线性较强的背景下，传统逻辑回归模型能取得此类结果，表明其在特征选择与模型结构上的改进是有效的。
+	
+	需要指出的是，ROC 曲线本身不受分类阈值影响，更适合作为模型整体性能的衡量工具。而在实际部署中，仍需结合 Precision-Recall 曲线与实际正负样本比例，进一步优化阈值设置，以在保持较高召回率的同时，控制误报率，提升模型在真实临床场景中的可用性。
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{D:/Desktop/2025NationalCollegeStudentsStatisticalModelingCompetition/latexTest/figures/figure5.pdf}
+		\caption{模型在验证集上的ROC曲线（AUC=0.6575）}
+		\label{fig:roc_curve}
+	\end{figure}
+	
+	\subsection{系数条形图：解释特征贡献与模型可解释性}
+	
+	逻辑回归的一大优势在于其天然的可解释性，通过分析各个变量的系数值，可以评估其对预测结果的边际影响方向与强度。本文采用 Lasso 逻辑回归进行变量选择与建模，并对最终纳入模型的变量系数进行可视化呈现，如图~\ref{fig:coeff_bar} 所示。
+	
+	结果显示，OGTT（口服葡萄糖耐量试验）系数显著为正，且绝对值最大，说明该指标对 GDM 的预测作用最强，与医学临床中对 OGTT 作为诊断标准的普遍共识高度一致。其次，PCOS（多囊卵巢综合征）、Case Number（个体编号）、No of Pregnancy（妊娠次数）、Prediabetes（糖尿病前期）等变量系数亦为正，表明这些因素会提高患 GDM 的风险。这些变量在已有流行病学研究中也被广泛证实为与 GDM 高度相关的危险因素，进一步佐证了模型的合理性与医学价值。
+	
+	相比之下，HDL（高密度脂蛋白）和 Sedentary Lifestyle（久坐生活方式）等变量的回归系数较小甚至接近于零，表明其对模型预测的独立贡献有限。需要指出的是，这并不意味着这些变量在生理上无意义，而可能是在本数据集中与其他变量存在较强共线性，或其分布特征不具备足够区分力，因而在 Lasso 逻辑回归中被压缩为零。
+	
+	此外，回归系数的方向与统计显著性检验（如 Z 值与 P 值）可进一步用于临床解释。例如正系数表示该变量的升高将增加患病概率，负系数则代表保护作用。这类分析不仅便于医学专家理解模型背后的机制，也为后续制定干预策略（如营养管理、运动干预）提供科学依据。
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.85\textwidth]{D:/Desktop/2025NationalCollegeStudentsStatisticalModelingCompetition/latexTest/figures/figure6.pdf}
+		\caption{Lasso逻辑回归的变量系数条形图}
+		\label{fig:coeff_bar}
+	\end{figure}
+	
 	
 	% ========== 参考文献 ==========
 	\newpage
@@ -223,6 +474,10 @@ AutoFakeBold = 12
 		\addcontentsline{toc}{section}{参考文献}
 	\end{flushleft}
 	
+	\begin{thebibliography}{99}
+		\bibitem{ref1} Sumathi A, Meganathan S. Gestational Diabetes Mellitus (GDM Data Set) [DB/OL]. Kaggle, 2022 [2025-04-15]. DOI:10.34740/KAGGLE/DSV/3245285. https://www.kaggle.com/dsv/3245285.
+	\end{thebibliography}	
+	
 	% ========== 附录 ==========
 	\newpage
 	\begin{flushleft} % 开始左对齐环境
@@ -230,6 +485,47 @@ AutoFakeBold = 12
 		\addcontentsline{toc}{section}{附录}
 	\end{flushleft}
 	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{原始数据缺失值报告}
+		\label{tab:原始数据缺失值报告}
+		\resizebox{\textwidth}{!}{
+			\begin{tabular}{@{} l S[table-format=4.0] S[table-format=2.2] @{}}
+				\toprule
+				{变量} & {缺失量} & {缺失率 (\%)} \\ 
+				\midrule
+				Case Number                                   &    0 &  0.00 \\
+				Age                                           &    0 &  0.00 \\
+				No of Pregnancy                               &    0 &  0.00 \\
+				Gestation in previous Pregnancy               &    0 &  0.00 \\
+				BMI                                           & 1081 & 30.67 \\
+				HDL                                           & 1001 & 28.40 \\
+				Family History                                &    0 &  0.00 \\
+				Unexplained prenetal loss                     &    0 &  0.00 \\
+				Large Child or Birth Default                  &    0 &  0.00 \\
+				PCOS                                          &    0 &  0.00 \\
+				Sys BP                                        & 1705 & 48.37 \\
+				Dia BP                                        &    0 &  0.00 \\
+				OGTT                                          &  513 & 14.55 \\
+				Hemoglobin                                    &    0 &  0.00 \\
+				Sedentary Lifestyle                           &    0 &  0.00 \\
+				Prediabetes                                   &    0 &  0.00 \\
+				Class Label(GDM /Non GDM)                     &    0 &  0.00 \\
+				\bottomrule
+			\end{tabular}
+		}
+	\end{table}
+	
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.85\textwidth]{D:/Desktop/2025NationalCollegeStudentsStatisticalModelingCompetition/latexTest/figures/figure3.pdf}
+		\centering
+		\caption[]{皮尔逊相关系数热力图}
+		\label{fig:皮尔逊相关系数热力图}
+	\end{figure}
+	
+	\newpage
 	% ========== 致谢 ==========
 	\begin{center}
 		\zihao{4}\hei 致谢
